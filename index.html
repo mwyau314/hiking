@@ -1,0 +1,1730 @@
+import React, { useState, useEffect, useCallback, useId } from 'react';
+
+/**
+ * 撠惇?批? SVG嚗噶?′畾潦交??典?蝞晞? * 閬死?寡嚗?閫?脩′畾潛拳頨怒??冽敶Ｘ??賬拳?偌撟單蝮怒椰?喲?撅祉??????敶梯?擙格?蝝?摮?隤? * 雿輻 React.useId() ?Ｙ??臭?瞍詨惜 ID嚗Ⅱ靽??葡????蝷箸?銝??潛? ID 銵??? */
+const FirstAidBoxSvg = ({ className = 'w-44 h-40', ariaLabel = '?交??典?蝞? }) => {
+  const uid = useId().replace(/:/g, '');
+  const bodyGradId = `fab-body-${uid}`;
+  const lidGradId = `fab-lid-${uid}`;
+  const latchGradId = `fab-latch-${uid}`;
+  const crossGradId = `fab-cross-${uid}`;
+
+  return (
+    <svg
+      viewBox="0 0 160 140"
+      className={className}
+      role="img"
+      aria-label={ariaLabel}
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <defs>
+        {/* ?質蝖祆挺蝞梯澈敺桃?擃撓撅?*/}
+        <linearGradient id={bodyGradId} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#FFFFFF" />
+          <stop offset="76%" stopColor="#F8FAFC" />
+          <stop offset="100%" stopColor="#E2E8F0" />
+        </linearGradient>
+
+        {/* 蝞梯??擃?瞍詨惜 */}
+        <linearGradient id={lidGradId} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#FFFFFF" />
+          <stop offset="100%" stopColor="#F1F5F9" />
+        </linearGradient>
+
+        {/* 撌血?惇?唳?撓撅?*/}
+        <linearGradient id={latchGradId} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#E2E8F0" />
+          <stop offset="50%" stopColor="#94A3B8" />
+          <stop offset="100%" stopColor="#64748B" />
+        </linearGradient>
+
+        {/* 擙格?蝝?摮?擃撓撅?*/}
+        <linearGradient id={crossGradId} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#F87171" />
+          <stop offset="45%" stopColor="#EF4444" />
+          <stop offset="100%" stopColor="#DC2626" />
+        </linearGradient>
+      </defs>
+
+      {/* 摨???賢?啣蔣 */}
+      <ellipse cx="80" cy="129" rx="58" ry="6.5" fill="#0F172A" opacity="0.13" />
+
+      {/* ?靘踵??嚗敶Ｘ???箏?摨漣嚗?*/}
+      <path
+        d="M54 36 V24 C54 15.5 60.5 11 70 11 H90 C99.5 11 106 15.5 106 24 V36"
+        fill="none"
+        stroke="#475569"
+        strokeWidth="11"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M54 36 V24 C54 15.5 60.5 11 70 11 H90 C99.5 11 106 15.5 106 24 V36"
+        fill="none"
+        stroke="#94A3B8"
+        strokeWidth="6.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      {/* ?擃? */}
+      <path
+        d="M66 11 H94"
+        fill="none"
+        stroke="#E2E8F0"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+      />
+      {/* ?撌血?箏?摨?*/}
+      <rect x="46" y="29" width="16" height="8" rx="3" fill="#64748B" stroke="#334155" strokeWidth="2" />
+      <rect x="98" y="29" width="16" height="8" rx="3" fill="#64748B" stroke="#334155" strokeWidth="2" />
+
+      {/* ???質蝖祆挺蝞梯澈銝駁? */}
+      <rect
+        x="18"
+        y="35"
+        width="124"
+        height="88"
+        rx="14"
+        fill={`url(#${bodyGradId})`}
+        stroke="#475569"
+        strokeWidth="3.5"
+      />
+
+      {/* 蝞梯?銝惜瘛箄蝡?? */}
+      <path
+        d="M32 37 H128 C134.5 37 140 42.5 140 49 V58 H20 V49 C20 42.5 25.5 37 32 37 Z"
+        fill={`url(#${lidGradId})`}
+      />
+
+      {/* 蝞梯??擃?蝺?*/}
+      <path
+        d="M30 43 H130"
+        stroke="#FFFFFF"
+        strokeWidth="3"
+        strokeLinecap="round"
+        opacity="0.95"
+      />
+
+      {/* 蝞梯澈摨?折敶?*/}
+      <path
+        d="M25 114 C25 117.5 28 120 32 120 H128 C132 120 135 117.5 135 114"
+        fill="none"
+        stroke="#CBD5E1"
+        strokeWidth="3"
+        strokeLinecap="round"
+      />
+
+      {/* 蝞梯?瘞游像?亦葦?凝?啣蔣 */}
+      <line x1="20" y1="58" x2="140" y2="58" stroke="#64748B" strokeWidth="3" />
+      <line x1="21" y1="61" x2="139" y2="61" stroke="#CBD5E1" strokeWidth="2" />
+
+      {/* 撌血?惇?唳??*/}
+      <g>
+        <rect
+          x="35"
+          y="48"
+          width="17"
+          height="21"
+          rx="4"
+          fill={`url(#${latchGradId})`}
+          stroke="#334155"
+          strokeWidth="2.5"
+        />
+        <line x1="39" y1="56" x2="48" y2="56" stroke="#F8FAFC" strokeWidth="2" strokeLinecap="round" />
+        <line x1="39" y1="62" x2="48" y2="62" stroke="#334155" strokeWidth="2" strokeLinecap="round" />
+      </g>
+
+      {/* ?喳?惇?唳??*/}
+      <g>
+        <rect
+          x="108"
+          y="48"
+          width="17"
+          height="21"
+          rx="4"
+          fill={`url(#${latchGradId})`}
+          stroke="#334155"
+          strokeWidth="2.5"
+        />
+        <line x1="112" y1="56" x2="121" y2="56" stroke="#F8FAFC" strokeWidth="2" strokeLinecap="round" />
+        <line x1="112" y1="62" x2="121" y2="62" stroke="#334155" strokeWidth="2" strokeLinecap="round" />
+      </g>
+
+      {/* 蝞梯澈甇?銝剖亢蝝?摮?隤?????敶梯???嚗?*/}
+      <g>
+        <path
+          d="M74 72 H88 V84 H100 V98 H88 V110 H74 V98 H62 V84 H74 Z"
+          fill="#CBD5E1"
+          opacity="0.7"
+          transform="translate(1.5, 2)"
+        />
+        <rect
+          x="72"
+          y="70"
+          width="16"
+          height="40"
+          rx="3.5"
+          fill={`url(#${crossGradId})`}
+        />
+        <rect
+          x="60"
+          y="82"
+          width="40"
+          height="16"
+          rx="3.5"
+          fill={`url(#${crossGradId})`}
+        />
+        <path
+          d="M72 73.5 C72 71.5 73.5 70 75.5 70 H84.5 C86.5 70 88 71.5 88 73.5 V82 H96.5 C98.5 82 100 83.5 100 85.5 V94.5 C100 96.5 98.5 98 96.5 98 H88 V106.5 C88 108.5 86.5 110 84.5 110 H75.5 C73.5 110 72 108.5 72 106.5 V98 H63.5 C61.5 98 60 96.5 60 94.5 V85.5 C60 83.5 61.5 82 63.5 82 H72 Z"
+          fill="none"
+          stroke="#B91C1C"
+          strokeWidth="2.2"
+          strokeLinejoin="round"
+        />
+      </g>
+    </svg>
+  );
+};
+
+/**
+ * 撠惇?批? SVG嚗?璇???仆嚗ongTrackPantsSvg嚗? * 閬死?寡嚗楛??撖嗉??脤??????扳屆蝑銴嗉仆?准迤銝剖亢?質?渲蝯?撣嗥揣蝜押? * ?拙?????蝺????瑁仆蝞∪??湧悅??脤??湔????渡????冽??喳??抒?蝝仆?喋? * 雿輻 React.useId() ?Ｙ??臭?瞍詨惜 ID嚗???葡????蝷箸??潛? ID 銵??? */
+const LongTrackPantsSvg = ({ className = 'w-40 h-44', ariaLabel = '?瑞???銴? }) => {
+  const uid = useId().replace(/:/g, '');
+  const fabricGradId = `ltp-fabric-${uid}`;
+  const waistGradId = `ltp-waist-${uid}`;
+  const cuffGradId = `ltp-cuff-${uid}`;
+  const shadeGradId = `ltp-shade-${uid}`;
+
+  return (
+    <svg
+      viewBox="0 0 160 164"
+      className={className}
+      role="img"
+      aria-label={ariaLabel}
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <defs>
+        {/* 撖嗉?嚗楛??????擃撓撅?*/}
+        <linearGradient id={fabricGradId} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#3B82F6" />
+          <stop offset="48%" stopColor="#2563EB" />
+          <stop offset="100%" stopColor="#1E3A8A" />
+        </linearGradient>
+
+        {/* 敶扳屆蝑仆?剜楛撅斗撓撅?*/}
+        <linearGradient id={waistGradId} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#2563EB" />
+          <stop offset="55%" stopColor="#1D4ED8" />
+          <stop offset="100%" stopColor="#1E3A8A" />
+        </linearGradient>
+
+        {/* ?敶抒?蝝仆?單撓撅?*/}
+        <linearGradient id={cuffGradId} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#1D4ED8" />
+          <stop offset="100%" stopColor="#172554" />
+        </linearGradient>
+
+        {/* ?批敺桅敶勗???擃惜甈?*/}
+        <linearGradient id={shadeGradId} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#172554" stopOpacity="0.28" />
+          <stop offset="100%" stopColor="#172554" stopOpacity="0" />
+        </linearGradient>
+      </defs>
+
+      {/* 摨???賢?啣蔣 */}
+      <ellipse cx="80" cy="154" rx="46" ry="5.5" fill="#0F172A" opacity="0.14" />
+
+      {/* ?琿??仆銝駁?頛芸?嚗璇耨?瑁仆蝞∴? */}
+      <path
+        d="M42 29 L118 29 C121 41 124 53 124 63 L121 134 C121 136 119 138 117 138 L96 138 C94 138 92 136 92 134 L82.5 64 C81.8 60.5 78.2 60.5 77.5 64 L68 134 C68 136 66 138 64 138 L43 138 C41 138 39 136 39 134 L36 63 C36 53 39 41 42 29 Z"
+        fill={`url(#${fabricGradId})`}
+        stroke="#172554"
+        strokeWidth="3.4"
+        strokeLinejoin="round"
+      />
+
+      {/* 銴脰澈甇?蝡?擃????冽???蝺?*/}
+      <path
+        d="M54 44 C52 68 51 98 51 128"
+        fill="none"
+        stroke="#60A5FA"
+        strokeWidth="4.5"
+        strokeLinecap="round"
+        opacity="0.32"
+      />
+      <path
+        d="M106 44 C108 68 109 98 109 128"
+        fill="none"
+        stroke="#60A5FA"
+        strokeWidth="4.5"
+        strokeLinecap="round"
+        opacity="0.26"
+      />
+      {/* 銴脤銝敺桅敶?*/}
+      <path d="M42 31 H118 L119 40 H41 Z" fill={`url(#${shadeGradId})`} />
+      {/* 镼銝剖亢頠葦蝺?*/}
+      <path
+        d="M80 32 V61"
+        fill="none"
+        stroke="#1E3A8A"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+        opacity="0.7"
+      />
+
+      {/* 撌血銴脩恣憭嚗悅??脤??湔????渡? */}
+      <path
+        d="M42.8 33 C40.2 44 38.2 54 38.2 63 L41.1 133.5"
+        fill="none"
+        stroke="#FFFFFF"
+        strokeWidth="3.4"
+        strokeLinecap="round"
+      />
+      <path
+        d="M48.5 33 C46.1 44 44.3 54 44.3 63 L47.1 133.5"
+        fill="none"
+        stroke="#FFFFFF"
+        strokeWidth="2.8"
+        strokeLinecap="round"
+        opacity="0.96"
+      />
+
+      {/* ?喳銴脩恣憭嚗悅??脤??湔????渡? */}
+      <path
+        d="M117.2 33 C119.8 44 121.8 54 121.8 63 L118.9 133.5"
+        fill="none"
+        stroke="#FFFFFF"
+        strokeWidth="3.4"
+        strokeLinecap="round"
+      />
+      <path
+        d="M111.5 33 C113.9 44 115.7 54 115.7 63 L112.9 133.5"
+        fill="none"
+        stroke="#FFFFFF"
+        strokeWidth="2.8"
+        strokeLinecap="round"
+        opacity="0.96"
+      />
+
+      {/* ?拙?????蝺??凝?蝝啁? */}
+      <path
+        d="M52 34 C51 44 46.5 52 40.5 56"
+        fill="none"
+        stroke="#172554"
+        strokeWidth="2.6"
+        strokeLinecap="round"
+      />
+      <path
+        d="M54.5 35.5 C53.4 45 49 53 43 57.5"
+        fill="none"
+        stroke="#93C5FD"
+        strokeWidth="1.5"
+        strokeDasharray="3 2.5"
+        strokeLinecap="round"
+        opacity="0.85"
+      />
+      <path
+        d="M108 34 C109 44 113.5 52 119.5 56"
+        fill="none"
+        stroke="#172554"
+        strokeWidth="2.6"
+        strokeLinecap="round"
+      />
+      <path
+        d="M105.5 35.5 C106.6 45 111 53 117 57.5"
+        fill="none"
+        stroke="#93C5FD"
+        strokeWidth="1.5"
+        strokeDasharray="3 2.5"
+        strokeLinecap="round"
+        opacity="0.85"
+      />
+
+      {/* ?敶扳屆蝑仆?哨??敦蝺餃??渡銴嗥??? */}
+      <rect
+        x="40"
+        y="14"
+        width="80"
+        height="17"
+        rx="6"
+        fill={`url(#${waistGradId})`}
+        stroke="#172554"
+        strokeWidth="3.2"
+      />
+      {/* 銴脤敶抒銴嗥??? */}
+      <g stroke="#172554" strokeWidth="1.7" strokeLinecap="round" opacity="0.55">
+        <line x1="48" y1="16.5" x2="48" y2="28.5" />
+        <line x1="55" y1="16.5" x2="55" y2="28.5" />
+        <line x1="62" y1="16.5" x2="62" y2="28.5" />
+        <line x1="69" y1="16.5" x2="69" y2="28.5" />
+        <line x1="91" y1="16.5" x2="91" y2="28.5" />
+        <line x1="98" y1="16.5" x2="98" y2="28.5" />
+        <line x1="105" y1="16.5" x2="105" y2="28.5" />
+        <line x1="112" y1="16.5" x2="112" y2="28.5" />
+      </g>
+      <g stroke="#93C5FD" strokeWidth="1.3" strokeLinecap="round" opacity="0.5">
+        <line x1="51.5" y1="17" x2="51.5" y2="28" />
+        <line x1="58.5" y1="17" x2="58.5" y2="28" />
+        <line x1="65.5" y1="17" x2="65.5" y2="28" />
+        <line x1="94.5" y1="17" x2="94.5" y2="28" />
+        <line x1="101.5" y1="17" x2="101.5" y2="28" />
+        <line x1="108.5" y1="17" x2="108.5" y2="28" />
+      </g>
+
+      {/* 甇?葉憭桃揣蝜拙?瘣??質?渲蝯?撣嗥揣蝜?*/}
+      <circle cx="75.5" cy="23" r="2.2" fill="#0F172A" />
+      <circle cx="84.5" cy="23" r="2.2" fill="#0F172A" />
+      {/* ?渲蝯椰?唾喟 */}
+      <path
+        d="M80 23.5 C74 17 66.5 18 67.5 23.5 C68.5 28 75 27.5 80 24.5 Z"
+        fill="#FFFFFF"
+        stroke="#1E3A8A"
+        strokeWidth="1.8"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M80 23.5 C86 17 93.5 18 92.5 23.5 C91.5 28 85 27.5 80 24.5 Z"
+        fill="#FFFFFF"
+        stroke="#1E3A8A"
+        strokeWidth="1.8"
+        strokeLinejoin="round"
+      />
+      {/* ?拇??芰????脩揣蝜抵?蝜拚 */}
+      <path
+        d="M78.5 25 C75.5 31 73.5 37 73 43.5"
+        fill="none"
+        stroke="#FFFFFF"
+        strokeWidth="3.2"
+        strokeLinecap="round"
+      />
+      <path
+        d="M78.5 25 C75.5 31 73.5 37 73 43.5"
+        fill="none"
+        stroke="#CBD5E1"
+        strokeWidth="1"
+        strokeLinecap="round"
+      />
+      <path
+        d="M81.5 25 C84.5 31 86.5 37 87 43.5"
+        fill="none"
+        stroke="#FFFFFF"
+        strokeWidth="3.2"
+        strokeLinecap="round"
+      />
+      <path
+        d="M81.5 25 C84.5 31 86.5 37 87 43.5"
+        fill="none"
+        stroke="#CBD5E1"
+        strokeWidth="1"
+        strokeLinecap="round"
+      />
+      {/* 蝜拚撠?蝞?*/}
+      <circle cx="73" cy="44" r="2" fill="#E2E8F0" stroke="#1E3A8A" strokeWidth="1.2" />
+      <circle cx="87" cy="44" r="2" fill="#E2E8F0" stroke="#1E3A8A" strokeWidth="1.2" />
+      {/* ?渲蝯葉憭桃鼎蝯?*/}
+      <circle cx="80" cy="24" r="3.4" fill="#FFFFFF" stroke="#1E3A8A" strokeWidth="1.8" />
+
+      {/* 摨撌血?敶抒?蝝仆??*/}
+      <g>
+        {/* 撌西?蝢? */}
+        <rect
+          x="39.5"
+          y="134"
+          width="28"
+          height="13.5"
+          rx="4.5"
+          fill={`url(#${cuffGradId})`}
+          stroke="#172554"
+          strokeWidth="3"
+        />
+        <g stroke="#60A5FA" strokeWidth="1.4" strokeLinecap="round" opacity="0.55">
+          <line x1="45" y1="136.5" x2="45" y2="145" />
+          <line x1="50.5" y1="136.5" x2="50.5" y2="145" />
+          <line x1="56" y1="136.5" x2="56" y2="145" />
+          <line x1="61.5" y1="136.5" x2="61.5" y2="145" />
+        </g>
+
+        {/* ?唾?蝢? */}
+        <rect
+          x="92.5"
+          y="134"
+          width="28"
+          height="13.5"
+          rx="4.5"
+          fill={`url(#${cuffGradId})`}
+          stroke="#172554"
+          strokeWidth="3"
+        />
+        <g stroke="#60A5FA" strokeWidth="1.4" strokeLinecap="round" opacity="0.55">
+          <line x1="98.5" y1="136.5" x2="98.5" y2="145" />
+          <line x1="104" y1="136.5" x2="104" y2="145" />
+          <line x1="109.5" y1="136.5" x2="109.5" y2="145" />
+          <line x1="115" y1="136.5" x2="115" y2="145" />
+        </g>
+      </g>
+    </svg>
+  );
+};
+
+/**
+ * 撠惇?批? SVG嚗鋆?祉??SunscreenSvg嚗? * 閬死?寡嚗漁暺?璈瞍詨惜頠恣?嗉澈??脩蕃??凝蝚云?賢?蝷箄? SPF 50+ 璅?嚗? * 霈?鈭飛???潸??粹?祇?嚗??⊿?靘陷憭???喳皜憿舐內?? */
+const SunscreenSvg = ({ className = 'w-40 h-44', ariaLabel = '?脫?典?' }) => {
+  const uid = useId().replace(/:/g, '');
+  const tubeGradId = `sun-tube-${uid}`;
+  const capGradId = `sun-cap-${uid}`;
+  const badgeGradId = `sun-badge-${uid}`;
+
+  return (
+    <svg
+      viewBox="0 0 160 164"
+      className={className}
+      role="img"
+      aria-label={ariaLabel}
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <defs>
+        {/* 鈭桅??脤?祇??嗉澈瞍詨惜 */}
+        <linearGradient id={tubeGradId} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#FEF08A" />
+          <stop offset="45%" stopColor="#FACC15" />
+          <stop offset="100%" stopColor="#F59E0B" />
+        </linearGradient>
+
+        {/* ?質蝧餉??嗉?瞍詨惜 */}
+        <linearGradient id={capGradId} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#FFFFFF" />
+          <stop offset="100%" stopColor="#E2E8F0" />
+        </linearGradient>
+
+        {/* 璈?憭芷敺賜?瞍詨惜 */}
+        <linearGradient id={badgeGradId} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#FB923C" />
+          <stop offset="100%" stopColor="#EA580C" />
+        </linearGradient>
+      </defs>
+
+      {/* 摨???賢?啣蔣 */}
+      <ellipse cx="80" cy="154" rx="42" ry="5.5" fill="#0F172A" opacity="0.14" />
+
+      {/* ?嗉澈?憯?撠 */}
+      <rect
+        x="43"
+        y="14"
+        width="74"
+        height="11"
+        rx="4"
+        fill="#F59E0B"
+        stroke="#78350F"
+        strokeWidth="3"
+      />
+      {/* 撠憯? */}
+      <g stroke="#B45309" strokeWidth="1.6" strokeLinecap="round">
+        <line x1="51" y1="16.5" x2="51" y2="22.5" />
+        <line x1="59" y1="16.5" x2="59" y2="22.5" />
+        <line x1="67" y1="16.5" x2="67" y2="22.5" />
+        <line x1="75" y1="16.5" x2="75" y2="22.5" />
+        <line x1="85" y1="16.5" x2="85" y2="22.5" />
+        <line x1="93" y1="16.5" x2="93" y2="22.5" />
+        <line x1="101" y1="16.5" x2="101" y2="22.5" />
+        <line x1="109" y1="16.5" x2="109" y2="22.5" />
+      </g>
+
+      {/* ?脫??蝞∩蜓擃?*/}
+      <path
+        d="M44 25 H116 L108 119 C107.5 123 104 126 100 126 H60 C56 126 52.5 123 52 119 L44 25 Z"
+        fill={`url(#${tubeGradId})`}
+        stroke="#78350F"
+        strokeWidth="3.4"
+        strokeLinejoin="round"
+      />
+
+      {/* ?嗉澈撌血蝡?擃? */}
+      <path
+        d="M54 33 L59 114"
+        fill="none"
+        stroke="#FEF9C3"
+        strokeWidth="5"
+        strokeLinecap="round"
+        opacity="0.75"
+      />
+
+      {/* ?嗉澈銝剖亢?舀?敺桃?憭芷?? */}
+      <g transform="translate(80, 62)">
+        {/* 憭芷?? */}
+        <g stroke="#EA580C" strokeWidth="3.2" strokeLinecap="round">
+          <line x1="0" y1="-25" x2="0" y2="-20" />
+          <line x1="0" y1="20" x2="0" y2="25" />
+          <line x1="-25" y1="0" x2="-20" y2="0" />
+          <line x1="20" y1="0" x2="25" y2="0" />
+          <line x1="-17.5" y1="-17.5" x2="-14" y2="-14" />
+          <line x1="14" y1="14" x2="17.5" y2="17.5" />
+          <line x1="17.5" y1="-17.5" x2="14" y2="-14" />
+          <line x1="-14" y1="14" x2="-17.5" y2="17.5" />
+        </g>
+        {/* 憭芷?? */}
+        <circle
+          cx="0"
+          cy="0"
+          r="15"
+          fill={`url(#${badgeGradId})`}
+          stroke="#7C2D12"
+          strokeWidth="2.4"
+        />
+        {/* ?舀??潛??凝蝚?*/}
+        <circle cx="-5" cy="-2.5" r="1.8" fill="#FFF7ED" />
+        <circle cx="5" cy="-2.5" r="1.8" fill="#FFF7ED" />
+        <path
+          d="M-5 3.5 Q0 8 5 3.5"
+          fill="none"
+          stroke="#FFF7ED"
+          strokeWidth="2"
+          strokeLinecap="round"
+        />
+      </g>
+
+      {/* SPF 50+ ?質璅惜 */}
+      <rect
+        x="57"
+        y="93"
+        width="46"
+        height="21"
+        rx="7"
+        fill="#FFFFFF"
+        stroke="#B45309"
+        strokeWidth="2"
+      />
+      <text
+        x="80"
+        y="107.5"
+        textAnchor="middle"
+        fill="#C2410C"
+        fontSize="12"
+        fontWeight="900"
+        fontFamily="sans-serif"
+      >
+        SPF 50+
+      </text>
+
+      {/* 摨?質蝧餉??嗉? */}
+      <rect
+        x="58"
+        y="126"
+        width="44"
+        height="22"
+        rx="5"
+        fill={`url(#${capGradId})`}
+        stroke="#475569"
+        strokeWidth="3.2"
+      />
+      {/* ?嗉???瑽賜? */}
+      <line
+        x1="60"
+        y1="138"
+        x2="100"
+        y2="138"
+        stroke="#94A3B8"
+        strokeWidth="2.2"
+      />
+      <rect x="74" y="135" width="12" height="5" rx="2" fill="#CBD5E1" />
+    </svg>
+  );
+};
+
+/**
+ * 撠惇?批? SVG嚗????偌??抒嚗osquitoRepellentSvg嚗? * 閬死?寡嚗?皛暹遝???瑞?瞍詨惜撠?抒??脫?憯?剛??游???唳偌?扳偌皛氬? * ?嗉澈憭抒??蝝?脩???????韏啗?摮???敺賜?嚗?撣賊??摮訾?撟渡?摮貊??? */
+const MosquitoRepellentSvg = ({ className = 'w-40 h-44', ariaLabel = '?偌' }) => {
+  const uid = useId().replace(/:/g, '');
+  const bottleGradId = `mr-bottle-${uid}`;
+  const capGradId = `mr-cap-${uid}`;
+  const mistGradId = `mr-mist-${uid}`;
+
+  return (
+    <svg
+      viewBox="0 0 160 164"
+      className={className}
+      role="img"
+      aria-label={ariaLabel}
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <defs>
+        {/* ?蝬?蝧?瞍詨惜?舀??嗉澈 */}
+        <linearGradient id={bottleGradId} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#A7F3D0" />
+          <stop offset="48%" stopColor="#34D399" />
+          <stop offset="100%" stopColor="#059669" />
+        </linearGradient>
+
+        {/* ?質?湧?嗉?瞍詨惜 */}
+        <linearGradient id={capGradId} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#FFFFFF" />
+          <stop offset="100%" stopColor="#E2E8F0" />
+        </linearGradient>
+
+        {/* 皜瘞湧瞍詨惜 */}
+        <linearGradient id={mistGradId} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#BAE6FD" />
+          <stop offset="100%" stopColor="#38BDF8" />
+        </linearGradient>
+      </defs>
+
+      {/* 摨???賢?啣蔣 */}
+      <ellipse cx="76" cy="154" rx="40" ry="5.5" fill="#0F172A" opacity="0.14" />
+
+      {/* ?園????*/}
+      <rect
+        x="62"
+        y="37"
+        width="28"
+        height="15"
+        rx="4"
+        fill="#10B981"
+        stroke="#065F46"
+        strokeWidth="3"
+      />
+
+      {/* ??撘??扳????單?嚗?*/}
+      <path
+        d="M94 35 C103 36 109 41 108 47 C107 50.5 103 50.5 101 46.5 C99 42.5 96 40 90 40 Z"
+        fill="#FBBF24"
+        stroke="#78350F"
+        strokeWidth="2.6"
+        strokeLinejoin="round"
+      />
+
+      {/* ??質???湧??*/}
+      <rect
+        x="55"
+        y="15"
+        width="44"
+        height="23"
+        rx="10"
+        fill={`url(#${capGradId})`}
+        stroke="#065F46"
+        strokeWidth="3.2"
+      />
+      {/* ?湧?剝??券???*/}
+      <path
+        d="M63 20 H89"
+        stroke="#FFFFFF"
+        strokeWidth="2.8"
+        strokeLinecap="round"
+      />
+
+      {/* ?喳撠??*/}
+      <rect
+        x="98"
+        y="21"
+        width="12"
+        height="11"
+        rx="3.5"
+        fill="#FBBF24"
+        stroke="#065F46"
+        strokeWidth="2.6"
+      />
+      <circle cx="110" cy="26.5" r="2.2" fill="#EA580C" />
+
+      {/* ?游???唳偌?扯?撠偌皛?*/}
+      <g>
+        <path
+          d="M116 22 L129 14 M117 26.5 L134 26.5 M116 31 L129 39"
+          stroke="#38BDF8"
+          strokeWidth="2.8"
+          strokeLinecap="round"
+        />
+        <circle cx="137" cy="12" r="3.5" fill={`url(#${mistGradId})`} stroke="#0284C7" strokeWidth="1.4" />
+        <circle cx="144" cy="26.5" r="4.2" fill={`url(#${mistGradId})`} stroke="#0284C7" strokeWidth="1.4" />
+        <circle cx="137" cy="41" r="3.5" fill={`url(#${mistGradId})`} stroke="#0284C7" strokeWidth="1.4" />
+        <circle cx="127" cy="20" r="2" fill="#FFFFFF" />
+        <circle cx="127" cy="33" r="2" fill="#FFFFFF" />
+      </g>
+
+      {/* ?遝皛曉?頨思蜓擃?*/}
+      <rect
+        x="41"
+        y="49"
+        width="70"
+        height="97"
+        rx="27"
+        fill={`url(#${bottleGradId})`}
+        stroke="#065F46"
+        strokeWidth="3.4"
+      />
+
+      {/* ?嗉澈撌血蝡?擃? */}
+      <path
+        d="M52 65 C50 84 50 112 52 129"
+        fill="none"
+        stroke="#ECFDF5"
+        strokeWidth="5"
+        strokeLinecap="round"
+        opacity="0.7"
+      />
+
+      {/* ?嗉澈?舀?蝚?銵冽? */}
+      <g>
+        {/* ?漁憭抒??*/}
+        <circle cx="63" cy="71" r="4.2" fill="#064E3B" />
+        <circle cx="61.7" cy="69.5" r="1.6" fill="#FFFFFF" />
+        <circle cx="89" cy="71" r="4.2" fill="#064E3B" />
+        <circle cx="87.7" cy="69.5" r="1.6" fill="#FFFFFF" />
+
+        {/* 蝝?脣????*/}
+        <ellipse cx="55.5" cy="77.5" rx="4.6" ry="2.8" fill="#FDA4AF" opacity="0.9" />
+        <ellipse cx="96.5" cy="77.5" rx="4.6" ry="2.8" fill="#FDA4AF" opacity="0.9" />
+
+        {/* ??撠撌?*/}
+        <path
+          d="M71 75.5 Q76 82 81 75.5"
+          fill="none"
+          stroke="#064E3B"
+          strokeWidth="2.6"
+          strokeLinecap="round"
+        />
+      </g>
+
+      {/* ?嗉澈銝剖亢??韏啗?摮??敶Ｗ噬蝡?*/}
+      <g transform="translate(76, 113)">
+        {/* ?質?耦鞎潛?摨?*/}
+        <circle
+          cx="0"
+          cy="0"
+          r="21"
+          fill="#FFFFFF"
+          stroke="#059669"
+          strokeWidth="2.4"
+        />
+
+        {/* 敺賜??抒?餈瑚??⊿??? */}
+        <g>
+          {/* ????撠?? */}
+          <ellipse
+            cx="-5"
+            cy="-5"
+            rx="6.5"
+            ry="3.2"
+            transform="rotate(-28 -5 -5)"
+            fill="#E0F2FE"
+            stroke="#64748B"
+            strokeWidth="1.2"
+          />
+          <ellipse
+            cx="5"
+            cy="-5"
+            rx="6.5"
+            ry="3.2"
+            transform="rotate(28 5 -5)"
+            fill="#E0F2FE"
+            stroke="#64748B"
+            strokeWidth="1.2"
+          />
+          {/* ??頨恍?????*/}
+          <ellipse cx="0" cy="3" rx="3.4" ry="6.5" fill="#475569" />
+          <circle cx="0" cy="-4.5" r="3.2" fill="#334155" />
+          {/* ??撠孛閫?蝝圈?? */}
+          <path
+            d="M-1.5 -7.5 L-4 -11 M1.5 -7.5 L4 -11 M0 -7.5 L0 -12"
+            stroke="#334155"
+            strokeWidth="1.2"
+            strokeLinecap="round"
+          />
+          {/* ??撠 */}
+          <path
+            d="M-3 1 L-8 4 M3 1 L8 4 M-2.5 5.5 L-7 9.5 M2.5 5.5 L7 9.5"
+            stroke="#475569"
+            strokeWidth="1.2"
+            strokeLinecap="round"
+          />
+        </g>
+
+        {/* 擙格???蝝?甇ｇ?頞粥??獢??? */}
+        <circle
+          cx="0"
+          cy="0"
+          r="16.5"
+          fill="none"
+          stroke="#EF4444"
+          strokeWidth="3.4"
+        />
+        <line
+          x1="-11.5"
+          y1="-11.5"
+          x2="11.5"
+          y2="11.5"
+          stroke="#EF4444"
+          strokeWidth="3.4"
+          strokeLinecap="round"
+        />
+      </g>
+    </svg>
+  );
+};
+
+/**
+ * 9 ??皜舫????????∟???撌脣?日????銴莎?銝血??仿?祉??
+ * 撠擐葛撠飛鈭僑蝝飛?身閮? */
+const LEVELS = [
+  {
+    id: 1,
+    name: '?啣?',
+    image: '?啣?.png',
+    emoji: '?儭?,
+    gradient: 'from-cyan-100 to-teal-200',
+    question: '?箔?暻澆???鋆∟?皞?銝撘萸??',
+    options: [
+      {
+        text: '撟怠??霅?撅梯楝蝺?皜??仿??芸楛?典鋆∴?銝蕙頝胯?,
+        isCorrect: true,
+        feedback: '蝑?鈭????啣??賢鼠???楝蝺?颲刻?雿蔭嚗?撅望摰嚗?,
+      },
+      {
+        text: '韏啣?憭芰?????臭誑?踹靘雿?摮憸具?,
+        isCorrect: false,
+        feedback: '?啣??臬鼠??頝舐?嚗靘憸典?賣?????游嚗?,
+      },
+      {
+        text: '?箸?銝?餃之蝝嚗?圈????撠漯鋆∠??,
+        isCorrect: false,
+        feedback: '?啣?銝?箇??拙嚗?銋??臭誑??撘萎??脣之?芰??皞芾ㄐ?嚗?,
+      },
+    ],
+  },
+  {
+    id: 2,
+    name: '?交??典?',
+    useCustomSvg: 'firstAidBox',
+    gradient: 'from-rose-100 via-red-50 to-orange-50',
+    question: '?箇?暻潸?撣嗆交??典??',
+    options: [
+      {
+        text: '憒?銝?敹???瘀??臭誑擐砌??刻ㄐ?Ｙ?????瘥瘞游?蝝桀???,
+        isCorrect: true,
+        feedback: '憭芣?鈭??交??典?蝞梯ㄐ??撣?瘨??典?嚗隞亙??洵銝??靽風?瑕嚗?,
+      },
+      {
+        text: '鋆⊿鋆遛鈭???蝟?嚗?摮????隞交?箔???,
+        isCorrect: false,
+        feedback: '?交??典?蝞梯ㄐ?曄??航?撣?撣嗅?瘨??交偌嚗銝?園??嚗?,
+      },
+      {
+        text: '?其?鋆撅曹??踹???喲??葆?振??,
+        isCorrect: false,
+        feedback: '?交??典?蝞望?撠???????閬?霅瑕之?芰嚗?閬靘踹葆韏啣控銝??梯正嚗?,
+      },
+    ],
+  },
+  {
+    id: 3,
+    name: '????,
+    image: '????png',
+    emoji: '?妣',
+    gradient: 'from-amber-100 to-orange-200',
+    question: '??頧?頧???????暻潛??',
+    options: [
+      {
+        text: '?迄????正????????啣?雿輻撠曹??粥?航楝鈭?,
+        isCorrect: true,
+        feedback: '蝑?鈭????撟急???颲冽???航?撅梯?頝舐?憟賢鼠??',
+      },
+      {
+        text: '?其?皜祇?隞予撅曹??予瘞??憭??,
+        isCorrect: false,
+        feedback: '皜祇?皞怠漲閬皞怠漲閮?????其?颲典?勗?镼踹??孵???',
+      },
+      {
+        text: '?嗡???箸?典銝????拚??脯?,
+        isCorrect: false,
+        feedback: '???ㄐ?移撖?蝤?嚗靘??箄?敺捆??憯?撠望?銝??孵??佗?',
+      },
+    ],
+  },
+  {
+    id: 4,
+    name: '憌',
+    image: '憌.png',
+    emoji: '?左',
+    gradient: 'from-yellow-100 to-amber-200',
+    question: '?駁????箔?暻潸??芸??拚????押?憒??祥?偌???嚗?',
+    options: [
+      {
+        text: '銵控????憭???撣園???拙隞亙隡?????銝?擗??,
+        isCorrect: true,
+        feedback: '蝑?鈭?鋆??拍憌?質?????????敹?韏啣??湔挾撅梯楝嚗?,
+      },
+      {
+        text: '?其?擗萇策擐葛???砍?鋆∠????游???鞊砍???,
+        isCorrect: false,
+        feedback: '?銝隞伐??券?皜舫???今憌潮????拐?雿?迎?????嚗?,
+      },
+      {
+        text: '瘝輯楝??唬???????????閮楝??,
+        isCorrect: false,
+        feedback: '銝隞乩?銝??拙??嚗?撘??啣?嚗??撘??餃?????ｇ?',
+      },
+    ],
+  },
+  {
+    id: 5,
+    name: '?偌',
+    useCustomSvg: 'mosquitoRepellent',
+    gradient: 'from-lime-100 via-emerald-100 to-teal-200',
+    question: '???隞暻潸??冽??喳銝??偌??',
+    options: [
+      {
+        text: '瘞??臭誑???脰?韏堆??脫迫?◤?砍皛踵?皛輯?賣蝝??Ｙ????,
+        isCorrect: true,
+        feedback: '憟質?????憭??莎??港??偌撠梯憟賢末靽風?株?銝??桀嚗?,
+      },
+      {
+        text: '霈澈擃?澆擐?????詨?撅曹???園?????,
+        isCorrect: false,
+        feedback: '?偌銝擐偌嚗????冽撽??嚗??舐靘撘??脩??佗?',
+      },
+      {
+        text: '?蹂??游銵??銝雿?瞏?瘣粥瘜亙毀??,
+        isCorrect: false,
+        feedback: '?偌銝?其?瘣﹝??摰撠??其??脰?甇Ｗ??',
+      },
+    ],
+  },
+  {
+    id: 6,
+    name: '?脫?典?',
+    useCustomSvg: 'sunscreen',
+    gradient: 'from-amber-100 via-yellow-100 to-orange-200',
+    question: '?駁????箔?暻潸?憛???祉??靘??脫??嚗?,
+    options: [
+      {
+        text: '?餅????換憭?嚗?霅瑞??鋡怠云?賣?瑯蝝??怎??,
+        isCorrect: true,
+        feedback: '蝑?鈭?擐葛???賢???嚗???憟賡?祉??撠梯靽風?株?銝◤?砍?佗?',
+      },
+      {
+        text: '憛???嗡??質憿?嚗?鋆?撠鈭箄??飛?押?,
+        isCorrect: false,
+        feedback: '?脫?典?閬??餅??憟賣??賭?霅瑞??銝?其??怨?憿??嚗?,
+      },
+      {
+        text: '?嗡?瘣?瘨莎??典控頝臭?瘝?瘞湔??其?瘣???,
+        isCorrect: false,
+        feedback: '?脫?典?銝隞?瘣?瘨脫?瞏???摰???臬鼠?株??菜??賢?蝝怠?蝺?',
+      },
+    ],
+  },
+  {
+    id: 7,
+    name: '?餌?',
+    image: '?餌?.png',
+    emoji: '?',
+    gradient: 'from-indigo-100 to-purple-200',
+    question: '?箔?暻澆之?賢予?駁???閬葆?蝑嚗?,
+    options: [
+      {
+        text: '?砌?憭芣?銝控憭拚?鈭??粥?唳?頛??邦???臭誑???找漁?楝嚗Ⅱ靽??具?,
+        isCorrect: true,
+        feedback: '蝑?鈭?撣嗅??餌????⊥嚗予?脰???撠梯?找漁?楝嚗??賜?箸?????',
+      },
+      {
+        text: '?其??邦?ㄐ??怨?拚????脯?,
+        isCorrect: false,
+        feedback: '撘瑕???頝蒂?瑕拿?Ｙ?莎?甈??憭扯?嗆?銝隞仿靘輻?餌?鈭撠??拙嚗?,
+      },
+      {
+        text: '???舫漸?◢嚗?韏啣控頝舫?憭扯?望???,
+        isCorrect: false,
+        feedback: '?餌??舐靘??嚗??券???靽?撖折?嚗?閬之?脣?拇??曉鈭箄?撠??抬?',
+      },
+    ],
+  },
+  {
+    id: 8,
+    name: '瘞?,
+    image: '瘞?png',
+    emoji: '?',
+    gradient: 'from-cyan-100 to-sky-200',
+    question: '?券?皜舫???嚗隞暻潔?摰?撣嗉雲憭??偌??',
+    options: [
+      {
+        text: '銵控??敺?瘙?摰??偌?臭誑鋆?瘞游??圾皜湛??渲?銝剜???,
+        isCorrect: true,
+        feedback: '?虜甇?Ⅱ嚗?皜臬予瘞?虜頛蔭瞈??梧?閮?憭?瘞渲??偌??頨恍????葉??',
+      },
+      {
+        text: '??摮詨撅梯楝銝??豢?瘞湛??拇?瘞港????,
+        isCorrect: false,
+        feedback: '??撣嗥?瘞湧?撣詨窄鞎湛??蹂??偌隞?雿?撘?銵???飲嚗皜湔?撠望?瘞游?鈭?',
+      },
+      {
+        text: '?其?撟恍???ㄐ?之璅孵??瞉偌??,
+        isCorrect: false,
+        feedback: '憭扯?嗆??瘞渡憿扳??抬??葆?偌?舐靘策?芸楛憌脩鋆?瘞游??嚗?,
+      },
+    ],
+  },
+  {
+    id: 9,
+    name: '???餉店',
+    image: '???餉店.png',
+    emoji: '?',
+    gradient: 'from-orange-100 to-rose-200',
+    question: '?箔?暻澆????撣嗅??遛?餌????閰晞?',
+    options: [
+      {
+        text: '?餈瑁楝???交?瘜?嚗隞亥?餃振鈭箸??梯郎瘙嚗? 999嚗?12嚗?銋?亦?摰???,
+        isCorrect: true,
+        feedback: '憭芣?鈭??遛?餌????餉店?函??交??餉?舐窗瘙?嚗靽?摰??閬極?瘀?',
+      },
+      {
+        text: '銝?粥頝臭????剜?璈??????,
+        isCorrect: false,
+        feedback: '銵控???砌?閬?雿???粥???敺捆?????瘀?銋??舫?蝢?憸冽?佗?',
+      },
+      {
+        text: '?璅??唳?憭扯嚗?銵控?甇策?游漣撅梯??,
+        isCorrect: false,
+        feedback: '?券?憭?撠??嗡?銵控鈭箏ㄚ?????抬?銝隞亙之?脫?暸璅ˊ??喳?嚗?,
+      },
+    ],
+  },
+];
+
+/**
+ * Fisher-Yates 瘣?瞍?瘜??冽????賊???嚗?飛?閮??賊?雿蔭
+ */
+const shuffleOptions = (optionsList) => {
+  const arr = optionsList.map((opt, idx) => ({ ...opt, originalIndex: idx }));
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+};
+
+/**
+ * 蝘駁???銝剔?銵冽?蝚西?嚗???喳????箏??芰?蝚西??迂
+ */
+const cleanTextForSpeech = (text) =>
+  text.replace(/[????????????儭????（/g, '').trim();
+
+/**
+ * 鋆??蝯辣嚗? * - 蝚?2 ??交葡??擃?? `FirstAidBoxSvg`嚗交??典?蝞梧?
+ * - 蝚?8 ??交葡??擃?? `LongTrackPantsSvg`嚗???仆嚗? * - ?嗡???芸??岫頛?砍??嚗???⊥?頛????瞍詨惜?脣蔗?∠??之??Emoji
+ */
+const EquipmentVisualCard = ({ level }) => {
+  const [imgFailed, setImgFailed] = useState(false);
+
+  // ?????蝵桀??隤斤???  useEffect(() => {
+    setImgFailed(false);
+  }, [level.id, level.image]);
+
+  const isFirstAidBox = level.useCustomSvg === 'firstAidBox';
+  const isMosquitoRepellent = level.useCustomSvg === 'mosquitoRepellent';
+  const isSunscreen = level.useCustomSvg === 'sunscreen';
+
+  return (
+    <div className="w-full flex flex-col items-center justify-center">
+      <div
+        className={`w-full max-w-[310px] md:max-w-full aspect-[4/3] md:aspect-square max-h-[250px] md:max-h-[340px] rounded-[2rem] bg-gradient-to-br ${level.gradient} border-4 border-white shadow-lg ring-4 ring-emerald-200/80 flex flex-col items-center justify-center p-5 transition-all duration-300`}
+      >
+        {isFirstAidBox ? (
+          <div className="flex items-center justify-center flex-grow w-full">
+            <FirstAidBoxSvg
+              className="w-40 h-36 sm:w-48 sm:h-40 md:w-52 md:h-44 drop-shadow-md transition-transform duration-300 hover:scale-105"
+              ariaLabel="?交??典?蝞?
+            />
+          </div>
+        ) : isMosquitoRepellent ? (
+          <div className="flex items-center justify-center flex-grow w-full">
+            <MosquitoRepellentSvg
+              className="w-36 h-40 sm:w-44 sm:h-48 md:w-48 md:h-52 drop-shadow-md transition-transform duration-300 hover:scale-105"
+              ariaLabel="?偌"
+            />
+          </div>
+        ) : isSunscreen ? (
+          <div className="flex items-center justify-center flex-grow w-full">
+            <SunscreenSvg
+              className="w-36 h-40 sm:w-44 sm:h-48 md:w-48 md:h-52 drop-shadow-md transition-transform duration-300 hover:scale-105"
+              ariaLabel="?脫?典?"
+            />
+          </div>
+        ) : !imgFailed && level.image ? (
+          <div className="flex items-center justify-center flex-grow w-full">
+            <img
+              src={level.image}
+              alt={level.name}
+              className="max-h-36 sm:max-h-44 md:max-h-48 max-w-full object-contain drop-shadow-md"
+              onError={() => setImgFailed(true)}
+            />
+          </div>
+        ) : (
+          <div className="flex items-center justify-center flex-grow w-full">
+            <span
+              className="text-8xl sm:text-[6.5rem] md:text-[7.5rem] leading-none drop-shadow-md select-none"
+              role="img"
+              aria-label={level.name}
+            >
+              {level.emoji}
+            </span>
+          </div>
+        )}
+
+        {/* 鋆??迂憭扳?蝐?*/}
+        <div className="mt-3 bg-white/95 text-slate-800 font-black text-2xl sm:text-3xl px-7 py-1.5 rounded-full shadow-sm border-2 border-emerald-200 tracking-wide">
+          {level.name}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+/**
+ * 蝎菔???閫豢??嚗之撠箏站閫豢?格?嚗?像?踵???閫賂?
+ */
+const SpeakerButton = ({ onClick, isSpeaking, ariaLabel, size = 'md' }) => {
+  const sizeClasses =
+    size === 'lg'
+      ? 'w-12 h-12 sm:w-14 sm:h-14 text-2xl sm:text-3xl'
+      : 'w-11 h-11 sm:w-12 sm:h-12 text-xl sm:text-2xl';
+
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={ariaLabel}
+      title="??銝撱?閰望?霈"
+      className={`
+        ${sizeClasses}
+        rounded-full flex items-center justify-center shrink-0 cursor-pointer
+        border-2 transition-all duration-150 active:scale-90 shadow-sm
+        ${
+          isSpeaking
+            ? 'bg-amber-300 border-amber-500 ring-4 ring-amber-200 scale-105 animate-pulse'
+            : 'bg-white hover:bg-amber-50 border-amber-400'
+        }
+      `}
+    >
+      <span role="img" aria-hidden="true">
+        ??
+      </span>
+    </button>
+  );
+};
+
+export default function App() {
+  const [gamePhase, setGamePhase] = useState('start'); // 'start' | 'playing' | 'completed'
+  const [levelIndex, setLevelIndex] = useState(0);
+  const [shuffledOptions, setShuffledOptions] = useState([]);
+  const [triedWrongIds, setTriedWrongIds] = useState([]);
+  const [isLevelSolved, setIsLevelSolved] = useState(false);
+  const [feedback, setFeedback] = useState(null); // { type: 'correct' | 'wrong', text: string }
+  const [speakingKey, setSpeakingKey] = useState(null);
+
+  // 蝡?迫隞颱??脰?銝剔?隤??
+  const stopSpeaking = useCallback(() => {
+    try {
+      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    } catch (err) {
+      console.error('?迫隤?剜憭望?:', err);
+    }
+    setSpeakingKey(null);
+  }, []);
+
+  // 撱?閰?(zh-HK) 隤??嚗??恍鈭辣?部?撣貉???  const speakCantonese = useCallback((rawText, key, event) => {
+    if (event) {
+      event.stopPropagation(); // ?踹?暺??賊?????菜?隤方孛?漱蝑?
+    }
+
+    try {
+      if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+        return;
+      }
+
+      window.speechSynthesis.cancel();
+
+      const textToRead = cleanTextForSpeech(rawText);
+      const utterance = new SpeechSynthesisUtterance(textToRead);
+      utterance.lang = 'zh-HK';
+      utterance.rate = 0.88; // 隤????堆???撠飛鈭僑蝝飛?閬粹?閬?
+      // ?芸??豢?擐葛撱?閰梯??喉??亥?蝵桃摰????蝝銝剜?隤
+      const voices = window.speechSynthesis.getVoices() || [];
+      const preferredVoice =
+        voices.find((v) => v.lang && v.lang.toLowerCase().replace('_', '-') === 'zh-hk') ||
+        voices.find((v) => v.lang && v.lang.toLowerCase().includes('yue')) ||
+        voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('zh'));
+
+      if (preferredVoice) {
+        utterance.voice = preferredVoice;
+      }
+
+      utterance.onstart = () => setSpeakingKey(key);
+      utterance.onend = () => setSpeakingKey((curr) => (curr === key ? null : curr));
+      utterance.onerror = () => setSpeakingKey((curr) => (curr === key ? null : curr));
+
+      window.speechSynthesis.speak(utterance);
+    } catch (err) {
+      console.error('隤??憭望?:', err);
+      setSpeakingKey(null);
+    }
+  }, []);
+
+  // ?????單??桐蒂?典?隞嗅頛??芸??迫??
+  useEffect(() => {
+    const loadVoices = () => {
+      try {
+        if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+          window.speechSynthesis.getVoices();
+        }
+      } catch (err) {
+        // 敹賜銝?渡??啣?
+      }
+    };
+
+    loadVoices();
+    try {
+      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+        window.speechSynthesis.addEventListener?.('voiceschanged', loadVoices);
+      }
+    } catch (err) {
+      // 摰??
+    }
+
+    return () => {
+      try {
+        if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+          window.speechSynthesis.removeEventListener?.('voiceschanged', loadVoices);
+        }
+      } catch (err) {
+        // 摰??
+      }
+      stopSpeaking();
+    };
+  }, [stopSpeaking]);
+
+  // ???單???蝵桅?????????銝血?瘨?銝????  useEffect(() => {
+    if (gamePhase === 'playing') {
+      stopSpeaking();
+      const currentLevel = LEVELS[levelIndex];
+      setShuffledOptions(shuffleOptions(currentLevel.options));
+      setTriedWrongIds([]);
+      setIsLevelSolved(false);
+      setFeedback(null);
+    }
+  }, [gamePhase, levelIndex, stopSpeaking]);
+
+  // ??????唳??堆??身蝚?1 ?蒂?瘣?嚗?  const handleStartOrRestart = () => {
+    stopSpeaking();
+    setLevelIndex(0);
+    setTriedWrongIds([]);
+    setIsLevelSolved(false);
+    setFeedback(null);
+    setShuffledOptions(shuffleOptions(LEVELS[0].options));
+    setGamePhase('playing');
+  };
+
+  // ??摮貊?暺?賊?
+  const handleSelectOption = (option) => {
+    if (isLevelSolved) return;
+    if (triedWrongIds.includes(option.originalIndex)) return;
+
+    stopSpeaking();
+
+    if (option.isCorrect) {
+      setIsLevelSolved(true);
+      setFeedback({
+        type: 'correct',
+        text: option.feedback,
+      });
+    } else {
+      setTriedWrongIds((prev) => [...prev, option.originalIndex]);
+      setFeedback({
+        type: 'wrong',
+        text: option.feedback,
+      });
+    }
+  };
+
+  // ??銝?????蝮賜????勗飛??????蝣箔???頞單??霈???踝?
+  const handleNextLevel = () => {
+    stopSpeaking();
+    if (levelIndex < LEVELS.length - 1) {
+      setLevelIndex((prev) => prev + 1);
+    } else {
+      setGamePhase('completed');
+    }
+  };
+
+  // ==================== ?恍 1嚗迭餈?憪? ====================
+  if (gamePhase === 'start') {
+    return (
+      <div className="min-h-screen w-full bg-gradient-to-b from-sky-300 via-emerald-100 to-lime-200 flex flex-col items-center justify-center p-4 sm:p-6 select-none overflow-x-hidden">
+        <div className="w-full max-w-4xl bg-white/95 rounded-[2.5rem] shadow-2xl border-8 border-emerald-300 p-6 sm:p-9 text-center relative overflow-hidden">
+          {/* ?芰?舐鋆ˇ */}
+          <div className="absolute -top-3 -left-3 text-6xl opacity-20 pointer-events-none">?儭?/div>
+          <div className="absolute top-6 right-8 text-5xl opacity-20 pointer-events-none">??</div>
+          <div className="absolute -bottom-3 -right-3 text-7xl opacity-20 pointer-events-none">?堆?</div>
+
+          <div className="inline-flex items-center gap-2 bg-amber-100 text-amber-900 border-2 border-amber-400 px-5 py-1.5 rounded-full font-black text-lg sm:text-xl mb-3 shadow-sm">
+            <span>??</span>
+            <span>??撠?鈭箝擐葛撠?摮貊?撠???/span>
+          </div>
+
+          <div className="text-6xl sm:text-7xl mb-2 drop-shadow-md">??儭?/div>
+
+          <h1 className="text-4xl sm:text-5xl font-black text-emerald-700 tracking-wide mb-3">
+            ?????之???          </h1>
+
+          <p className="text-lg sm:text-2xl text-slate-700 font-bold leading-relaxed mb-6 max-w-2xl mx-auto">
+            ??鈭僑蝝??ａ摰塚??箇?駁?皜舫??????銝朣?隤?
+            <span className="text-orange-600 font-black"> {LEVELS.length} 蝔桀???????</span>
+            ??撣嗡耦?????佗?????{' '}
+            <span className="inline-block bg-amber-100 px-2 py-0.5 rounded-lg border border-amber-400">
+              ??
+            </span>{' '}
+            隞脣隞亥撱?閰望?霈??
+          </p>
+
+          {/* 9 蝔株???閬賢?嚗交??典?蝞晞??偌??祉??甇亙?蝷箄蕙雿?撅?SVG嚗?*/}
+          <div className="flex flex-wrap justify-center gap-2 sm:gap-2.5 mb-7 bg-emerald-50/90 border-2 border-emerald-200 rounded-3xl p-3.5 sm:p-4">
+            {LEVELS.map((item) => (
+              <span
+                key={item.id}
+                className="inline-flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-full shadow-sm border border-emerald-200 text-base sm:text-lg font-extrabold text-emerald-900"
+              >
+                {item.useCustomSvg === 'firstAidBox' ? (
+                  <FirstAidBoxSvg className="w-6 h-6 shrink-0" ariaLabel="?交??典?蝞? />
+                ) : item.useCustomSvg === 'mosquitoRepellent' ? (
+                  <MosquitoRepellentSvg className="w-6 h-6 shrink-0" ariaLabel="?偌" />
+                ) : item.useCustomSvg === 'sunscreen' ? (
+                  <SunscreenSvg className="w-6 h-6 shrink-0" ariaLabel="?脫?典?" />
+                ) : (
+                  <span role="img" aria-hidden="true">
+                    {item.emoji}
+                  </span>
+                )}
+                <span>{item.name}</span>
+              </span>
+            ))}
+          </div>
+
+          <button
+            type="button"
+            onClick={handleStartOrRestart}
+            className="w-full sm:w-auto bg-gradient-to-r from-orange-400 via-orange-500 to-amber-500 hover:from-orange-500 hover:to-amber-600 text-white text-2xl sm:text-3xl font-black py-4 sm:py-5 px-12 sm:px-16 rounded-full shadow-[0_8px_0_rgb(194,65,12)] active:shadow-[0_2px_0_rgb(194,65,12)] active:translate-y-1.5 transition-all cursor-pointer"
+          >
+            ???嚗???
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  // ==================== ?恍 2嚗??嗥?蝮質汗??====================
+  if (gamePhase === 'completed') {
+    const completionReminder =
+      '?剖?雿??粹????犖嚗?甈∟??貊慦賢直?葦?駁?皜舫??????閮????予瘞????末?銵?????葆憭?瘞湛????撌梁??撣嗉粥嚗?霅琿?皜舐?憭扯?嗅?嚗?;
+
+    return (
+      <div className="min-h-screen w-full bg-gradient-to-b from-amber-200 via-yellow-100 to-emerald-200 flex flex-col items-center justify-center p-4 sm:p-6 select-none overflow-x-hidden">
+        <div className="w-full max-w-5xl bg-white/95 rounded-[2.5rem] shadow-2xl border-8 border-amber-400 p-5 sm:p-8 text-center relative overflow-hidden">
+          {/* 敶拍????蟡?憌?*/}
+          <div className="absolute top-4 left-6 text-3xl sm:text-4xl opacity-80 animate-bounce pointer-events-none">
+            ??
+          </div>
+          <div className="absolute top-4 right-6 text-3xl sm:text-4xl opacity-80 animate-bounce pointer-events-none">
+            ??
+          </div>
+          <div className="absolute bottom-6 left-8 text-3xl opacity-60 pointer-events-none">??/div>
+          <div className="absolute bottom-6 right-8 text-3xl opacity-60 pointer-events-none">??</div>
+
+          {/* ??? */}
+          <div className="flex justify-center items-center gap-3 text-4xl sm:text-5xl mb-1">
+            <span className="animate-bounce">??</span>
+            <span className="text-6xl sm:text-7xl drop-shadow-md">??</span>
+            <span className="animate-bounce">??/span>
+          </div>
+
+          <div className="inline-flex items-center gap-2 bg-emerald-100 text-emerald-800 border-2 border-emerald-300 px-5 py-1 rounded-full font-black text-base sm:text-lg mb-2">
+            <span>??</span>
+            <span>??撠?鈭箸旨霅賢噬蝡?/span>
+          </div>
+
+          <h2 className="text-3xl sm:text-5xl font-black text-amber-600 tracking-wide mb-2">
+            ?? ?剖?雿??粹????犖嚗?          </h2>
+
+          <p className="text-base sm:text-xl text-slate-700 font-bold mb-5">
+            雿歇蝬??????{LEVELS.length} ???堆?摮豢?瘥車??鋆???閬?嚗?          </p>
+
+          {/* 9 蝔桀歇???鋆?蝮質汗蝬脫嚗?x3 ?湧???嚗?*/}
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3 mb-5 bg-emerald-50 border-4 border-emerald-200 rounded-3xl p-3.5 sm:p-4">
+            {LEVELS.map((item) => (
+              <div
+                key={item.id}
+                className="bg-white rounded-2xl p-2.5 sm:p-3 shadow-sm border-2 border-emerald-100 flex flex-col items-center justify-center"
+              >
+                <div className="h-12 sm:h-14 flex items-center justify-center mb-1">
+                  {item.useCustomSvg === 'firstAidBox' ? (
+                    <FirstAidBoxSvg
+                      className="w-14 h-12 drop-shadow-sm"
+                      ariaLabel="?交??典?蝞?
+                    />
+                  ) : item.useCustomSvg === 'mosquitoRepellent' ? (
+                    <MosquitoRepellentSvg
+                      className="w-12 h-14 drop-shadow-sm"
+                      ariaLabel="?偌"
+                    />
+                  ) : item.useCustomSvg === 'sunscreen' ? (
+                    <SunscreenSvg
+                      className="w-12 h-14 drop-shadow-sm"
+                      ariaLabel="?脫?典?"
+                    />
+                  ) : (
+                    <span
+                      className="text-4xl sm:text-5xl leading-none"
+                      role="img"
+                      aria-label={item.name}
+                    >
+                      {item.emoji}
+                    </span>
+                  )}
+                </div>
+                <span className="text-base sm:text-lg font-black text-slate-800">
+                  {item.name}
+                </span>
+                <span className="text-xs font-bold text-emerald-600 mt-0.5">??撌脫???/span>
+              </div>
+            ))}
+          </div>
+
+          {/* 擐葛??摰皞恍成撠?蝷綽??誨?梯店???蛛? */}
+          <div className="bg-sky-50 border-2 border-sky-300 rounded-3xl p-4 mb-6 flex items-center justify-between gap-3 text-left">
+            <div className="flex items-start gap-3">
+              <span className="text-3xl sm:text-4xl shrink-0">??</span>
+              <div>
+                <p className="text-base sm:text-lg font-black text-sky-900 mb-0.5">
+                  ??撠?鈭箏??典??桀?嚗?                </p>
+                <p className="text-base sm:text-lg font-bold text-slate-700 leading-snug">
+                  銝活?駁?皜舫??????閮???憭拇除???末?銵?????葆憭?瘞湛????芸楛??芸楛撣嗉粥嚗?霅瑕之?芰??
+                </p>
+              </div>
+            </div>
+            <SpeakerButton
+              size="md"
+              isSpeaking={speakingKey === 'complete-reminder'}
+              ariaLabel="?賡????犖摰撠?"
+              onClick={(e) => speakCantonese(completionReminder, 'complete-reminder', e)}
+            />
+          </div>
+
+          {/* ?銝甈⊥???*/}
+          <button
+            type="button"
+            onClick={handleStartOrRestart}
+            className="w-full sm:w-auto bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-600 hover:to-green-700 text-white text-2xl sm:text-3xl font-black py-4 px-14 rounded-full shadow-[0_7px_0_rgb(21,128,61)] active:shadow-[0_2px_0_rgb(21,128,61)] active:translate-y-1.5 transition-all cursor-pointer"
+          >
+            ?銝甈???
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  // ==================== ?恍 3嚗??脩?憿蜓?恍嚗像?踵帖??甈??脣?雿?嚗?====================
+  const currentLevel = LEVELS[levelIndex];
+  const progressPercent = ((levelIndex + 1) / LEVELS.length) * 100;
+  const isLastLevel = levelIndex === LEVELS.length - 1;
+
+  return (
+    <div className="min-h-screen w-full bg-gradient-to-b from-sky-200 via-emerald-50 to-lime-100 flex flex-col items-center p-3 sm:p-4 lg:p-5 select-none overflow-x-hidden">
+      {/* ?撠汗??璅??????犖敺賜????⊿脣漲閮??閬箏??脣漲璇?*/}
+      <header className="w-full max-w-6xl bg-white/95 backdrop-blur-sm rounded-3xl shadow-md border-4 border-emerald-200 px-4 sm:px-6 py-2.5 sm:py-3 mb-3 sm:mb-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <div className="flex items-center gap-2 sm:gap-3">
+            <h1 className="text-xl sm:text-2xl md:text-3xl font-black text-emerald-800 tracking-wide">
+              ??儭???鋆?憭扳???            </h1>
+            <span className="inline-flex items-center gap-1 bg-amber-100 text-amber-900 border-2 border-amber-300 text-xs sm:text-sm md:text-base font-extrabold px-3 py-0.5 rounded-full">
+              ?? ??撠?鈭?            </span>
+          </div>
+
+          <span className="bg-sky-100 text-sky-900 border-2 border-sky-300 px-4 py-1 rounded-full text-base sm:text-xl font-black">
+            蝚?{levelIndex + 1} / {LEVELS.length} ??          </span>
+        </div>
+
+        {/* 閬死?脣漲璇?*/}
+        <div
+          className="w-full h-3.5 sm:h-4 bg-emerald-100 rounded-full p-0.5 border-2 border-emerald-300 overflow-hidden"
+          role="progressbar"
+          aria-valuenow={levelIndex + 1}
+          aria-valuemin={1}
+          aria-valuemax={LEVELS.length}
+        >
+          <div
+            className="h-full bg-gradient-to-r from-lime-400 via-emerald-500 to-teal-500 rounded-full transition-all duration-500 ease-out"
+            style={{ width: `${progressPercent}%` }}
+          />
+        </div>
+      </header>
+
+      {/* 銝駁??脣?嚗像?踵帖? 12 ?潮?甈?蝵殷?撌?4 ?潸??? 8 ?潮??株?鈭??賊?嚗?*/}
+      <main className="w-full max-w-6xl flex-grow flex items-center justify-center">
+        <div className="w-full bg-white/95 rounded-[2.25rem] shadow-xl border-4 border-emerald-200 p-4 sm:p-5 lg:p-6 grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5 lg:gap-7 items-center">
+          {/* 撌血甈?鋆??嚗洵 2 ??仿＊蝷箸交??典?蝞?SVG嚗?*/}
+          <div className="md:col-span-4 lg:col-span-4 flex flex-col items-center justify-center">
+            <EquipmentVisualCard level={currentLevel} />
+          </div>
+
+          {/* ?喳甈?憿嚗? ?璈??????閫?牧??銝????*/}
+          <div className="md:col-span-8 lg:col-span-8 flex flex-col gap-3">
+            {/* 憿?嚗?撱?閰望?霈?蛛? */}
+            <div className="w-full bg-amber-100/95 border-4 border-amber-300 rounded-3xl px-4 sm:px-5 py-3.5 shadow-sm flex items-center justify-between gap-3">
+              <h2 className="text-xl sm:text-2xl lg:text-[1.6rem] font-black text-slate-800 leading-snug text-left">
+                {currentLevel.question}
+              </h2>
+              <SpeakerButton
+                size="lg"
+                isSpeaking={speakingKey === `q-${currentLevel.id}`}
+                ariaLabel="??憿"
+                onClick={(e) => speakCantonese(currentLevel.question, `q-${currentLevel.id}`, e)}
+              />
+            </div>
+
+            {/* 銝璈???嚗???閮?A / B / C嚗?*/}
+            <div className="flex flex-col gap-2.5 sm:gap-3">
+              {shuffledOptions.map((option, idx) => {
+                const label = String.fromCharCode(65 + idx); // A, B, C
+                const isWrongTried = triedWrongIds.includes(option.originalIndex);
+                const isCorrectRevealed = isLevelSolved && option.isCorrect;
+                const isDisabled = isLevelSolved || isWrongTried;
+
+                let cardStyle =
+                  'bg-white border-sky-300 text-slate-800 hover:bg-sky-50 hover:border-sky-400 cursor-pointer active:scale-[0.99]';
+                let badgeStyle = 'bg-sky-200 text-sky-900';
+
+                if (isCorrectRevealed) {
+                  cardStyle =
+                    'bg-emerald-100 border-emerald-500 text-emerald-950 shadow-md ring-4 ring-emerald-200 cursor-default';
+                  badgeStyle = 'bg-emerald-500 text-white';
+                } else if (isWrongTried) {
+                  cardStyle =
+                    'bg-orange-50/90 border-rose-400 text-rose-800 opacity-80 cursor-not-allowed';
+                  badgeStyle = 'bg-rose-400 text-white';
+                } else if (isLevelSolved) {
+                  cardStyle =
+                    'bg-slate-50 border-slate-200 text-slate-400 opacity-60 cursor-default';
+                  badgeStyle = 'bg-slate-200 text-slate-500';
+                }
+
+                return (
+                  <div
+                    key={`${currentLevel.id}-${option.originalIndex}`}
+                    role="button"
+                    tabIndex={isDisabled ? -1 : 0}
+                    aria-disabled={isDisabled}
+                    onClick={() => handleSelectOption(option)}
+                    onKeyDown={(e) => {
+                      if (!isDisabled && (e.key === 'Enter' || e.key === ' ')) {
+                        e.preventDefault();
+                        handleSelectOption(option);
+                      }
+                    }}
+                    className={`w-full rounded-3xl border-4 px-3.5 sm:px-4 py-3 sm:py-3.5 transition-all duration-200 flex items-center justify-between gap-3 text-left ${cardStyle}`}
+                  >
+                    <div className="flex items-center gap-3 sm:gap-3.5 flex-grow">
+                      <span
+                        className={`w-10 h-10 sm:w-12 sm:h-12 rounded-full flex items-center justify-center shrink-0 text-xl sm:text-2xl font-black shadow-sm ${badgeStyle}`}
+                      >
+                        {isCorrectRevealed ? '?? : isWrongTried ? '?? : label}
+                      </span>
+                      <span className="text-lg sm:text-xl lg:text-[1.28rem] font-bold leading-snug">
+                        {option.text}
+                      </span>
+                    </div>
+
+                    {/* ?賊?撠惇撱?閰望?霈?蛛?e.stopPropagation ?脫迫隤方孛雿?嚗?*/}
+                    <SpeakerButton
+                      size="md"
+                      isSpeaking={speakingKey === `opt-${currentLevel.id}-${idx}`}
+                      ariaLabel={`???賊? ${label}`}
+                      onClick={(e) =>
+                        speakCantonese(option.text, `opt-${currentLevel.id}-${idx}`, e)
+                      }
+                    />
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* 鈭?????????脯?銝????*/}
+            <div className="min-h-[96px] flex items-center justify-center">
+              {!feedback && (
+                <div className="w-full rounded-3xl bg-sky-50/90 border-2 border-dashed border-sky-300 px-4 py-3.5 text-center text-sky-900 text-base sm:text-lg font-bold">
+                  ?? 隢??豢迤蝣箇???嚗?????嚗隞交??????? ?賢誨?梯店????
+                </div>
+              )}
+
+              {feedback?.type === 'wrong' && (
+                <div className="w-full rounded-3xl bg-orange-50 border-4 border-rose-400 px-4 sm:px-5 py-3.5 shadow-md flex items-center justify-between gap-3">
+                  <div className="text-left flex-grow">
+                    <p className="text-lg sm:text-xl font-black text-rose-700 mb-0.5">
+                      ?岫銝甈∴? ??                    </p>
+                    <p className="text-base sm:text-lg lg:text-xl font-extrabold text-rose-900 leading-snug">
+                      {feedback.text}
+                    </p>
+                  </div>
+                  <SpeakerButton
+                    size="md"
+                    isSpeaking={speakingKey === `fb-wrong-${currentLevel.id}`}
+                    ariaLabel="???航炊?內"
+                    onClick={(e) =>
+                      speakCantonese(
+                        `?岫銝甈∴?${feedback.text}`,
+                        `fb-wrong-${currentLevel.id}`,
+                        e
+                      )
+                    }
+                  />
+                </div>
+              )}
+
+              {feedback?.type === 'correct' && (
+                <div className="w-full rounded-3xl bg-emerald-50 border-4 border-emerald-500 px-4 sm:px-5 py-3.5 shadow-md flex flex-col sm:flex-row items-center justify-between gap-3.5">
+                  <div className="flex items-center gap-3 flex-grow w-full sm:w-auto">
+                    <div className="text-left flex-grow">
+                      <p className="text-lg sm:text-xl font-black text-emerald-700 mb-0.5">
+                        蝑?鈭? ??                      </p>
+                      <p className="text-base sm:text-lg lg:text-xl font-extrabold text-emerald-950 leading-snug">
+                        {feedback.text}
+                      </p>
+                    </div>
+                    <SpeakerButton
+                      size="md"
+                      isSpeaking={speakingKey === `fb-correct-${currentLevel.id}`}
+                      ariaLabel="??蝑?閫?牧"
+                      onClick={(e) =>
+                        speakCantonese(
+                          feedback.text.startsWith('蝑?鈭?)
+                            ? feedback.text
+                            : `蝑?鈭?${feedback.text}`,
+                          `fb-correct-${currentLevel.id}`,
+                          e
+                        )
+                      }
+                    />
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={handleNextLevel}
+                    className="w-full sm:w-auto shrink-0 bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-600 hover:to-green-700 text-white text-xl sm:text-2xl font-black py-3 px-7 rounded-full shadow-[0_6px_0_rgb(21,128,61)] active:shadow-[0_1px_0_rgb(21,128,61)] active:translate-y-1 transition-all cursor-pointer"
+                  >
+                    {isLastLevel ? '?亦??蜀 ??' : '銝????∴?'}
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  );
+}
